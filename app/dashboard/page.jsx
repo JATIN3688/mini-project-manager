@@ -76,16 +76,29 @@ export default function DashboardPage() {
       setError(error.message);
     }
   };
-
+  const handleLogout = () => {
+    window.location.href = "/login";
+  };
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-800">Project Dashboard</h1>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-800">
+              Project Dashboard
+            </h1>
 
-        <p className="text-gray-500 mt-2">
-          Manage all your projects in one place.
-        </p>
-
+            <p className="text-gray-500 mt-2">
+              Manage all your projects in one place.
+            </p>
+          </div>
+          <button
+            onClick={handleLogout}
+            className="bg-red-600 text-white px-5 py-2.5 rounded-lg hover:bg-red-700"
+          >
+            Logout
+          </button>
+        </div>
         {error && (
           <p className="bg-red-100 text-red-600 p-3 rounded-lg mt-5">{error}</p>
         )}
